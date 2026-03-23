@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Location DSS</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            margin-top: 80px;
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #2575fc;
+            box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+        }
+        button {
+            background: #2575fc;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #6a11cb;
+        }
+        #results {
+            margin-top: 25px;
+            text-align: left;
+            background: #f7f9fc;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+        }
+        #results ol {
+            padding-left: 20px;
+        }
+        #results li:first-child {
+            font-weight: bold;
+            color: #2575fc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Business Location DSS</h2>
+
+    <form id="dssForm">
+        <label>Business Type</label><br>
+        <input type="text" name="business" required placeholder="e.g Restaurant"><br>
+
+        <label>Budget (Ksh)</label><br>
+        <input type="number" name="budget" required placeholder="e.g 50000"><br>
+
+        <button type="submit">Find Best Locations</button>
+    </form>
+
+    <div id="results"></div>
+</div>
+
+<script>
+document.getElementById('dssForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    fetch('recommend.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('results').innerHTML = data;
+    })
+    .catch(error => {
+        document.getElementById('results').innerHTML = 'Error: ' + error;
+    });
+});
+</script>
+
+</body>
+</html>
